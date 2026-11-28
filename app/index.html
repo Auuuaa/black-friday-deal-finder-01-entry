@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DealHound — Black Friday Deal Finder 2026</title>
+  <meta name="description" content="46 real, verified Black Friday and Cyber Monday 2026 deals from Amazon, Best Buy, Walmart, Target and Kohl's — searchable and filterable by category, store and discount.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <h1>Deal<span class="hound">Hound</span> 🐾 Black Friday 2026</h1>
+      <p class="tagline">Real deals, checked today — no inflated “was” prices, no dead links.</p>
+      <div class="stats" id="stats">
+        <div class="stat"><b id="stat-deals">–</b><span>verified deals</span></div>
+        <div class="stat"><b id="stat-stores">–</b><span>stores</span></div>
+        <div class="stat"><b id="stat-best">–</b><span>deepest discount</span></div>
+        <div class="stat"><b id="stat-saved">–</b><span>total savings if you bought one of each</span></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="Deal of the day">
+    <div class="hero-copy">
+      <h2>Deal of the day</h2>
+      <p>Our biggest cut: a 98-inch TV for under $800. Every deal below carries its store, its sale and usual price, its discount, a link to the store, and the time its price was checked.</p>
+      <p class="hero-checked" id="hero-checked"></p>
+    </div>
+    <div class="hero-deal" id="hero-deal"></div>
+  </section>
+
+  <section class="controls" aria-label="Search and filters">
+    <div class="search-row">
+      <input id="search-box" type="search" placeholder="Search deals — try “airpods”, “lego”, “dyson”…" aria-label="Search deals">
+      <select id="store-select" aria-label="Filter by store"></select>
+      <select id="discount-select" aria-label="Filter by discount">
+        <option value="0">Any discount</option>
+        <option value="30">30% off or more</option>
+        <option value="50">50% off or more</option>
+        <option value="70">70% off or more</option>
+      </select>
+      <select id="sort-select" aria-label="Sort deals">
+        <option value="discount">Sort: biggest discount</option>
+        <option value="savings">Sort: biggest saving ($)</option>
+        <option value="price-low">Sort: lowest price</option>
+        <option value="price-high">Sort: highest price</option>
+      </select>
+    </div>
+    <div class="pill-row" id="category-row" role="group" aria-label="Filter by category"></div>
+    <p id="result-count" aria-live="polite"></p>
+  </section>
+
+  <main class="deal-grid" id="deal-grid" aria-label="Deals"></main>
+
+  <div class="empty-state" id="empty-state" hidden>
+    <h2>No deals match that search</h2>
+    <p>Try a different word, or clear a filter — every deal on this page is a real listing checked on Nov 28, 2026.</p>
+  </div>
+
+  <section class="compare" id="compare" aria-label="Same product, every store">
+    <h2>Same product, every store</h2>
+    <p>When several stores sell the same thing, we line their prices up so you can see the cheapest at a glance.</p>
+    <div class="compare-list" id="compare-list"></div>
+  </section>
+
+  <footer class="site-footer">
+    <p><strong>How we check:</strong> each price was read at the named store (or in a deals roundup that names the store) on Nov 28, 2026. The discount is computed from the two prices shown, so it always adds up. Prices change fast on Black Friday weekend — confirm the price at the store before you buy.</p>
+    <p><strong>Is it really a deal?</strong> “New low” means the lowest price seen this season; “Strong deal” is a deep cut; “Good price” is a solid saving; “Routine sale” is a small cut on a popular item that rarely drops far.</p>
+    <p>DealHound is an independent finder and is not affiliated with Amazon, Best Buy, Walmart, Target or Kohl’s. Store names and product names belong to their owners.</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

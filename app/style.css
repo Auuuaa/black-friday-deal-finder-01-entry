@@ -1,0 +1,296 @@
+/* DealHound — Black Friday Deal Finder 2026. One stylesheet, no
+   frameworks, no web fonts: system type only, so the first load is tiny. */
+
+:root {
+  --ink: #17130a;
+  --paper: #fffaf0;
+  --card: #ffffff;
+  --line: #e8ddc8;
+  --muted: #6b5d43;
+  --brand: #b35400;
+  --brand-dark: #7c3a00;
+  --accent: #ffc531;
+  --night: #191410;
+  --good: #0f7a3d;
+  --hot: #c1121f;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+a { color: var(--brand); }
+
+/* ---------- header ---------- */
+
+.site-header {
+  background: var(--night);
+  color: #fff7e6;
+  padding: 28px 20px 22px;
+}
+
+.header-inner { max-width: 1120px; margin: 0 auto; }
+
+.site-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+}
+
+.site-header h1 .hound { color: var(--accent); }
+
+.tagline { margin: 6px 0 18px; color: #d8c9a8; font-size: 1.05rem; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  max-width: 720px;
+}
+
+.stat {
+  background: #2a211a;
+  border: 1px solid #4a3a28;
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.stat b { display: block; font-size: 1.5rem; color: var(--accent); }
+.stat span { font-size: 0.8rem; color: #d8c9a8; }
+
+/* ---------- hero deal ---------- */
+
+.hero {
+  max-width: 1120px;
+  margin: 20px auto 0;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.hero-copy {
+  background: var(--brand);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 22px;
+}
+
+.hero-copy h2 { margin: 0 0 8px; font-size: 1.35rem; }
+.hero-copy p { margin: 0 0 12px; }
+.hero-copy .hero-checked { font-size: 0.85rem; opacity: 0.9; }
+
+.hero-deal { min-width: 0; }
+
+/* ---------- controls ---------- */
+
+.controls {
+  max-width: 1120px;
+  margin: 20px auto 0;
+  padding: 0 20px;
+}
+
+.search-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+#search-box {
+  flex: 1 1 260px;
+  font: inherit;
+  padding: 12px 14px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+#search-box:focus { outline: 3px solid var(--accent); border-color: var(--brand); }
+
+select {
+  font: inherit;
+  padding: 12px 10px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.pill-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+
+.pill {
+  font: inherit;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: #fff;
+  cursor: pointer;
+}
+
+.pill.active {
+  background: var(--night);
+  color: var(--accent);
+  border-color: var(--night);
+}
+
+#result-count { margin: 14px 0 0; color: var(--muted); font-weight: 600; }
+
+/* ---------- deal grid ---------- */
+
+.deal-grid {
+  max-width: 1120px;
+  margin: 16px auto 0;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.deal-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.deal-top { display: flex; justify-content: space-between; gap: 8px; }
+
+.deal-category {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--brand-dark);
+}
+
+.deal-verdict {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.verdict-new-low { background: #fde8e8; color: var(--hot); }
+.verdict-strong { background: #e2f3e8; color: var(--good); }
+.verdict-good { background: #fff3cf; color: #7a5200; }
+.verdict-routine { background: #eee; color: #555; }
+
+.deal-name { margin: 0; font-size: 1.05rem; line-height: 1.3; }
+.deal-store { margin: 0; font-weight: 700; color: var(--muted); }
+
+.deal-prices { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+
+.deal-sale { font-size: 1.6rem; font-weight: 800; color: var(--hot); }
+.deal-usual { color: var(--muted); text-decoration: line-through; }
+.deal-pct {
+  background: var(--hot);
+  color: #fff;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.deal-saved { margin: 0; font-weight: 700; color: var(--good); }
+.deal-note { margin: 0; font-size: 0.9rem; color: #444; }
+.deal-meta { margin: 0; font-size: 0.8rem; color: var(--muted); }
+
+.deal-link {
+  margin-top: auto;
+  display: inline-block;
+  text-align: center;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+}
+
+.deal-link:hover { background: var(--brand-dark); }
+
+/* ---------- compare strip ---------- */
+
+.compare {
+  max-width: 1120px;
+  margin: 36px auto 0;
+  padding: 0 20px;
+}
+
+.compare h2 { font-size: 1.4rem; margin: 0 0 4px; }
+.compare > p { color: var(--muted); margin: 0 0 16px; }
+
+.compare-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.compare-block {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.compare-name { margin: 0 0 10px; font-size: 1.05rem; }
+
+.compare-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.compare-price { font-weight: 800; }
+.compare-pct { color: var(--hot); font-weight: 700; }
+.compare-link { font-weight: 700; }
+.compare-best { margin: 10px 0 0; font-size: 0.9rem; color: var(--good); font-weight: 700; }
+
+/* ---------- empty state + footer ---------- */
+
+.empty-state {
+  max-width: 1120px;
+  margin: 24px auto 0;
+  padding: 24px 20px;
+  text-align: center;
+  color: var(--muted);
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+}
+
+.site-footer {
+  max-width: 1120px;
+  margin: 40px auto 0;
+  padding: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.site-footer p { margin: 6px 0; }
+
+/* ---------- phone ---------- */
+
+@media (max-width: 860px) {
+  .deal-grid { grid-template-columns: repeat(2, 1fr); }
+  .compare-list { grid-template-columns: 1fr; }
+  .hero { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .site-header h1 { font-size: 1.6rem; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .deal-grid { grid-template-columns: 1fr; }
+  .search-row { flex-direction: column; }
+  #search-box { flex: none; }
+  .search-row select { width: 100%; }
+}
